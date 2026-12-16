@@ -1,3 +1,5 @@
+alias vf='nvim "$(fzf)"'
+
 K_RZ_SRC_PATH=~/rz_linux-cip
 K_RZ_BUILD_PATH=~/rz_linux-cip-build
 K_BBB_SRC_PATH=~/linux-bbb
