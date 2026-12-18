@@ -1,0 +1,28 @@
+NFS boot (G2L):
+setenv bootcmd 'tftp 0x48080000 Image; tftp 0x48000000 r9a07g044l2-smarc.dtb; booti 0x48080000 - 0x48000000'
+setenv bootargs 'console=ttySC0,115200n8 ip=192.168.1.5:192.168.1.3::::eth0 rootwait root=/dev/nfs rw nfsroot=192.168.1.3:/nfs/rzg2l-yocto,nfsvers=3,tcp noinitrd nohlt panic=1 earlyprintk=ttySC0,115200n8'​
+
+SD boot (G2L):
+setenv bootcmd 'mmc dev 1; ext4load mmc 1:1 0x48080000 Image; ext4load mmc 1:1 0x48000000 r9a07g044l2-smarc.dtb; booti 0x48080000 - 0x48000000'
+setenv bootargs 'console=ttySC0,115200n8 rootwait root=/dev/mmcblk1p2 rw noinitrd nohlt panic=1 earlyprintk=ttySC0,115200n8'
+
+eMMC boot (G2L):
+setenv bootcmd 'mmc dev 0; ext4load mmc 0:1 0x48080000 Image; ext4load mmc 0:1 0x48000000 r9a07g044l2-smarc.dtb; booti 0x48080000 - 0x48000000'
+setenv bootargs 'console=ttySC0,115200n8 rootwait root=/dev/mmcblk0p2 rw noinitrd nohlt panic=1 earlyprintk=ttySC0,115200n8'
+
+NFS boot (V2N):
+setenv bootcmd 'tftp 0x48080000 Image; tftp 0x48000000 r9a09g056n48-rzv2n-evk.dtb; booti 0x48080000 - 0x48000000'
+setenv bootargs 'console=ttySC0,115200n8 ip=192.168.1.5:192.168.1.3::::eth0 rootwait root=/dev/nfs rw nfsroot=192.168.1.3:/nfs/rzv2n,nfsvers=3,tcp noinitrd nohlt panic=1 earlyprintk=ttySC0,115200n8'​
+
+NFS boot (G3E):
+setenv bootcmd 'tftp 0x48080000 Image; tftp 0x48000000 r9a09g047e57-smarc.dtb; booti 0x48080000 - 0x48000000'
+setenv bootargs 'console=ttySC3,115200 earlycon ignore_loglevel root=/dev/nfs rw nfsroot=192.168.1.3:/nfs/rzv2n-evk,nfsvers=3,tcp ip=192.168.1.5:192.168.1.3::::eth1'
+
+NFS boot (G3S - Due to ethernet corrupt, so I used emmc partition 2 for containing rootfs and TFPT for Image and DTB):
+setenv bootcmd 'tftpboot 0x48080000 Image; tftpboot 0x48000000 r9a08g045s33-smarc.dtb; booti 0x48080000 - 0x48000000'
+setenv bootargs 'console=ttySC3,115200 root=/dev/mmcblk0p2 rootwait rw'
+Overlay if needed: r9a08g045s33-smarc-pmod1-type-3a.dtb
+
+NFS boot (BBB)
+setenv bootargs console=ttyS0,115200n8 earlycon=omap8250,mmio32,0x44e09000 root=/dev/nfs rw nfsroot=192.168.1.3:/nfs/bbb,nfsvers=3,tcp ip=192.168.1.5:192.168.1.3:192.168.1.1:255.255.255.0::eth0:off rootwait panic=1
+setenv bootcmd tftp 0x82000000 zImage; tftp 0x88000000 tisoc-bbb.dtb; bootz 0x82000000 - 0x88000000
