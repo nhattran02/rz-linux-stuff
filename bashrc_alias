@@ -51,7 +51,6 @@ kbuild_bbb() {
     rm -rf "$K_BBB_BUILD_PATH/modroot"
     make O="$K_BBB_BUILD_PATH" \
         INSTALL_MOD_PATH="$K_BBB_BUILD_PATH/modroot" \
-        INSTALL_MOD_STRIP=1 \
         modules_install || return 1
     
 }
