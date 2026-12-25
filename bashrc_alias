@@ -8,6 +8,20 @@ K_ML_SRC_PATH=~/linux
 K_ML_BUILD_PATH=~/linux-build
 K_NFS_PATH=/nfs
 
+# Auto configure Neovim
+if ! grep -q 'vim.opt.relativenumber = true' ~/.config/nvim/init.lua 2>/dev/null; then
+    mkdir -p ~/.config/nvim
+
+    cat >> ~/.config/nvim/init.lua <<'EOF'
+
+-- Line numbers
+vim.opt.number = true
+vim.opt.relativenumber = true
+EOF
+
+    echo "Neovim line numbers configured!"
+fi
+
 # Copy the modules from <build>/modroot into every rootfs under $K_NFS_PATH
 # Usage: kcopy_modules <build path>
 kcopy_modules() {
